@@ -1,6 +1,10 @@
-pub fn puzzle_1(input: &str) -> String {}
+pub fn puzzle_1(input: &str) -> String {
+    todo!()
+}
 
-pub fn puzzle_2(input: &str) -> String {}
+pub fn puzzle_2(input: &str) -> String {
+    todo!()
+}
 
 #[cfg(test)]
 mod tests {
