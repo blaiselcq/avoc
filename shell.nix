@@ -1,6 +1,8 @@
 { }:
-let pkgs = import <nixpkgs> { };
-in pkgs.mkShell {
+let
+  pkgs = import <nixpkgs> { };
+in
+pkgs.mkShell {
   name = "avc";
 
   buildInputs = with pkgs; [
@@ -11,6 +13,8 @@ in pkgs.mkShell {
     rustc
     rustfmt
     hyperfine
+    gnumake
+    clang-tools
+    gcc
   ];
 }
-

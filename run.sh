@@ -75,11 +75,32 @@ implem_rust() {
   fi
 }
 
+implem_c() {
+  local -r year=$(printf "%04d" "$1");
+  local -r day=$(printf "%02d" "$2");
+  local number=$3
+
+  local input
+  input=$(get_input_with_cache "$1" "$2")
+  cd "$(dirname "$0")/c"
+  make build/run build/"$year"/"$day".so
+  if [[ -z $number ]]
+  then
+    (cd build && echo "$input" | ./run "$year" "$day" 1)
+    (cd build && echo "$input" | ./run "$year" "$day" 2)
+  else
+    (cd build && echo "$input" | ./run "$year" "$day" "$number")
+  fi
+}
+
 
 case ${args["--implem"]} in
 
   "rust")
   implem_rust ${args["test"]} ${args["<year>"]} ${args["<day>"]} ${args["<puzzle_number>"]}
+  ;;
+  "c")
+  implem_c ${args["<year>"]} ${args["<day>"]} ${args["<puzzle_number>"]}
   ;;
 
   *)
