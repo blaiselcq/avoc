@@ -1,5 +1,5 @@
 CC = gcc 
-CFLAGS = -Wall
+CFLAGS = -O3 -Wall
 
 build/run: main.c puzzle.h
 	$(CC) $(CFLAGS) $< -I . -o $@
