@@ -162,6 +162,18 @@ where
     }
 }
 
+impl<S> Vector2<S>
+where
+    S: Integer + Signed,
+{
+    pub fn rotate(self) -> Self {
+        Vector2 {
+            x: -self.y,
+            y: self.x,
+        }
+    }
+}
+
 #[derive(Debug, PartialEq, Clone)]
 pub struct Line2<S>
 where
